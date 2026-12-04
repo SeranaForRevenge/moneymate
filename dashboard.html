@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyMate - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Sidebar Overlay (Mobile) -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <i class="fa-solid fa-wallet"></i>
+            <span>MoneyMate</span>
+          </div>
+          <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-page="dashboard">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" data-page="transaksi">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+            <span>Transaksi</span>
+          </a>
+          <a href="#" class="nav-item" data-page="dompet">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Dompet</span>
+          </a>
+          <a href="#" class="nav-item" data-page="target">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Target Tabungan</span>
+          </a>
+          <a href="#" class="nav-item" data-page="laporan">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Laporan</span>
+          </a>
+          <a href="#" class="nav-item" data-page="notifikasi">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifikasi</span>
+            <span class="nav-badge" id="notifBadge">2</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-info-mini">
+            <img
+              src="https://ui-avatars.com/api/?name=Admin+Mahasiswa&background=2563EB&color=fff&size=32"
+              alt="Profile"
+            />
+            <span>Admin Mahasiswa</span>
+          </div>
+          <a href="index.html" class="nav-item logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="btn-menu" id="btnMenu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-right">
+            <button class="btn-icon" id="btnSearch" title="Cari">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button
+              class="btn-icon btn-notification"
+              id="btnNotification"
+              title="Notifikasi"
+            >
+              <i class="fa-solid fa-bell"></i>
+              <span class="badge" id="notifCount">2</span>
+            </button>
+            <div class="user-profile" id="userProfile">
+              <img
+                src="https://ui-avatars.com/api/?name=Admin+Mahasiswa&background=2563EB&color=fff&size=40"
+                alt="Profile"
+              />
+              <span>Admin Mahasiswa</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content Container -->
+        <div class="content" id="pageContent">
+          <!-- ========== DASHBOARD PAGE ========== -->
+          <div class="page active" id="dashboardPage">
+            <!-- Stat Cards -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon income">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-label">Total Pemasukan</p>
+                  <h3 class="stat-value" id="totalPemasukan">Rp 1.000.000</h3>
+                  <span class="stat-change positive">+12% bulan ini</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon expense">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-label">Total Pengeluaran</p>
+                  <h3 class="stat-value" id="totalPengeluaran">Rp 500.000</h3>
+                  <span class="stat-change negative">-5% bulan ini</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon balance">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-label">Saldo Dompet</p>
+                  <h3 class="stat-value" id="saldoDompet">Rp 500.000</h3>
+                  <span class="stat-change">Dompet Utama</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon target">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-label">Target Tercapai</p>
+                  <h3 class="stat-value" id="targetTercapai">0/0</h3>
+                  <span class="stat-change">Belum ada target</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+              <!-- Recent Transactions -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>Transaksi Terbaru</h2>
+                  <a href="#" class="btn-link" data-nav="transaksi"
+                    >Lihat Semua</a
+                  >
+                </div>
+                <div class="transaction-list" id="recentTransactions">
+                  <!-- Filled by JS -->
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>Aksi Cepat</h2>
+                </div>
+                <div class="quick-actions">
+                  <button class="action-btn" onclick="openModal('pemasukan')">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Tambah Pemasukan</span>
+                  </button>
+                  <button class="action-btn" onclick="openModal('pengeluaran')">
+                    <i class="fa-solid fa-minus-circle"></i>
+                    <span>Tambah Pengeluaran</span>
+                  </button>
+                  <button class="action-btn" onclick="openModal('dompet')">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Tambah Dompet</span>
+                  </button>
+                  <button class="action-btn" onclick="openModal('target')">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Buat Target</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Expense by Category Chart (Simple) -->
+              <div class="card chart-card">
+                <div class="card-header">
+                  <h2>Pengeluaran per Kategori</h2>
+                  <span class="text-sm text-gray">Bulan Ini</span>
+                </div>
+                <div class="chart-container" id="categoryChart">
+                  <div class="chart-bar">
+                    <div
+                      class="bar-fill"
+                      style="height: 40%; background: #ef4444"
+                    ></div>
+                    <span>Makanan</span>
+                  </div>
+                  <div class="chart-bar">
+                    <div
+                      class="bar-fill"
+                      style="height: 25%; background: #f59e0b"
+                    ></div>
+                    <span>Transport</span>
+                  </div>
+                  <div class="chart-bar">
+                    <div
+                      class="bar-fill"
+                      style="height: 20%; background: #3b82f6"
+                    ></div>
+                    <span>Kuliah</span>
+                  </div>
+                  <div class="chart-bar">
+                    <div
+                      class="bar-fill"
+                      style="height: 15%; background: #8b5cf6"
+                    ></div>
+                    <span>Internet</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TRANSAKSI PAGE ========== -->
+          <div class="page" id="transaksiPage">
+            <div class="page-header">
+              <h2>Daftar Transaksi</h2>
+              <div class="page-actions">
+                <button
+                  class="btn btn-primary"
+                  onclick="openModal('pemasukan')"
+                >
+                  <i class="fa-solid fa-plus"></i> Pemasukan
+                </button>
+                <button
+                  class="btn btn-danger"
+                  onclick="openModal('pengeluaran')"
+                >
+                  <i class="fa-solid fa-minus"></i> Pengeluaran
+                </button>
+                <select class="form-select" id="filterTipe">
+                  <option value="semua">Semua Tipe</option>
+                  <option value="Pemasukan">Pemasukan</option>
+                  <option value="Pengeluaran">Pengeluaran</option>
+                </select>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Tanggal</th>
+                      <th>Judul</th>
+                      <th>Kategori</th>
+                      <th>Dompet</th>
+                      <th>Tipe</th>
+                      <th>Jumlah</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transaksiTableBody">
+                    <!-- Filled by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== DOMPET PAGE ========== -->
+          <div class="page" id="dompetPage">
+            <div class="page-header">
+              <h2>Daftar Dompet</h2>
+              <button class="btn btn-primary" onclick="openModal('dompet')">
+                <i class="fa-solid fa-plus"></i> Tambah Dompet
+              </button>
+            </div>
+            <div class="dompet-grid" id="dompetGrid">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <!-- ========== TARGET PAGE ========== -->
+          <div class="page" id="targetPage">
+            <div class="page-header">
+              <h2>Target Tabungan</h2>
+              <button class="btn btn-primary" onclick="openModal('target')">
+                <i class="fa-solid fa-plus"></i> Buat Target
+              </button>
+            </div>
+            <div class="target-grid" id="targetGrid">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <!-- ========== LAPORAN PAGE ========== -->
+          <div class="page" id="laporanPage">
+            <div class="page-header">
+              <h2>Laporan Keuangan</h2>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon income">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-label">Total Pemasukan</p>
+                  <h3 class="stat-value" id="laporanPemasukan">Rp 1.000.000</h3>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon expense">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-label">Total Pengeluaran</p>
+                  <h3 class="stat-value" id="laporanPengeluaran">Rp 500.000</h3>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon balance">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-label">Saldo Akhir</p>
+                  <h3 class="stat-value" id="laporanSaldo">Rp 500.000</h3>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="margin-top: 20px">
+              <div class="card-header">
+                <h2>Ringkasan Bulanan</h2>
+              </div>
+              <p style="color: var(--gray-500)">
+                Laporan lengkap akan tersedia di versi selanjutnya.
+              </p>
+            </div>
+          </div>
+
+          <!-- ========== NOTIFIKASI PAGE ========== -->
+          <div class="page" id="notifikasiPage">
+            <div class="page-header">
+              <h2>Notifikasi</h2>
+            </div>
+            <div class="card">
+              <div class="notif-list" id="notifList">
+                <div class="notif-item unread">
+                  <div class="notif-icon warning">
+                    <i class="fa-solid fa-exclamation-triangle"></i>
+                  </div>
+                  <div class="notif-info">
+                    <p class="notif-title">Budget Hampir Habis!</p>
+                    <p class="notif-desc">
+                      Kategori Makanan sudah mencapai 80% dari budget bulanan.
+                    </p>
+                    <span class="notif-time">2 jam yang lalu</span>
+                  </div>
+                </div>
+                <div class="notif-item unread">
+                  <div class="notif-icon success">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                  <div class="notif-info">
+                    <p class="notif-title">Target Tercapai!</p>
+                    <p class="notif-desc">
+                      Target "Beli Laptop" sudah mencapai 100%.
+                    </p>
+                    <span class="notif-time">1 hari yang lalu</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========== MODAL: Tambah Transaksi ========== -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modalTransaksi">
+        <div class="modal-header">
+          <h3 id="modalTitle">Tambah Transaksi</h3>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="formTransaksi" class="modal-form">
+          <input type="hidden" id="formTipe" value="Pemasukan" />
+
+          <div class="form-group">
+            <label for="formJudul">Judul Transaksi</label>
+            <input
+              type="text"
+              id="formJudul"
+              placeholder="Masukkan judul transaksi"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="formJumlah">Jumlah (Rp)</label>
+            <input
+              type="number"
+              id="formJumlah"
+              placeholder="Masukkan jumlah"
+              required
+              min="1"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="formKategori">Kategori</label>
+            <select id="formKategori" required>
+              <option value="">Pilih Kategori</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="formDompet">Dompet</label>
+            <select id="formDompet" required>
+              <option value="">Pilih Dompet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="formDeskripsi">Deskripsi</label>
+            <textarea
+              id="formDeskripsi"
+              rows="3"
+              placeholder="Masukkan deskripsi (opsional)"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="formTanggal">Tanggal</label>
+            <input type="date" id="formTanggal" required />
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal()"
+            >
+              Batal
+            </button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Tambah Dompet -->
+      <div class="modal" id="modalDompet">
+        <div class="modal-header">
+          <h3>Tambah Dompet</h3>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="formDompet" class="modal-form">
+          <div class="form-group">
+            <label for="formNamaDompet">Nama Dompet</label>
+            <input
+              type="text"
+              id="formNamaDompet"
+              placeholder="Masukkan nama dompet"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="formSaldoAwal">Saldo Awal (Rp)</label>
+            <input
+              type="number"
+              id="formSaldoAwal"
+              placeholder="Masukkan saldo awal"
+              value="0"
+              min="0"
+            />
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal()"
+            >
+              Batal
+            </button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Tambah Target -->
+      <div class="modal" id="modalTarget">
+        <div class="modal-header">
+          <h3>Buat Target Tabungan</h3>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="formTarget" class="modal-form">
+          <div class="form-group">
+            <label for="formNamaTarget">Nama Target</label>
+            <input
+              type="text"
+              id="formNamaTarget"
+              placeholder="Masukkan nama target"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="formNominalTarget">Target Nominal (Rp)</label>
+            <input
+              type="number"
+              id="formNominalTarget"
+              placeholder="Masukkan target nominal"
+              required
+              min="1"
+            />
+          </div>
+          <div class="form-group">
+            <label for="formDeadline">Deadline</label>
+            <input type="date" id="formDeadline" />
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal()"
+            >
+              Batal
+            </button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <i class="fa-solid fa-circle-check"></i>
+      <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+  </body>
+</html>
